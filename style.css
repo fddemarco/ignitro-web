@@ -1,0 +1,419 @@
+/* Ignitro's site. The colours are the marketing pieces' (tools/marketing/kit.mjs in truco-js):
+   each section is one flat colour, like the label of a matchbox. */
+
+@font-face {
+  font-family: Ranchers;
+  src: url(fonts/ranchers.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Rubik;
+  src: url(fonts/rubik.woff2) format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root {
+  --yellow: #f6b81a;
+  --red: #de3b26;
+  --cream: #f6e7c4;
+  --sky: #7cc7d1;
+  --magenta: #c71f63;
+  --ink: #14222b;
+  --wood: #1e0d08;
+  --edge: clamp(1.25rem, 5vw, 5rem);
+  --display: Ranchers, Impact, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  background: var(--wood);
+  color: var(--ink);
+  font: 400 1.1875rem/1.5 Rubik, system-ui, sans-serif;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(2.75rem, 6.4vw, 5.5rem);
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: 4px;
+}
+.wood :focus-visible {
+  outline-color: var(--yellow);
+}
+.wood {
+  background:
+    linear-gradient(rgb(30 13 8 / 0.66), rgb(22 9 8 / 0.76)),
+    url(img/wood-grain.webp) 0 0 / 56rem;
+  color: var(--cream);
+}
+
+/* The name in matches, and the two halves of the line on either side of the hand. */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+.language {
+  justify-self: end;
+  padding: 1rem var(--edge);
+  font-weight: 600;
+}
+.name {
+  align-self: center;
+  justify-self: center;
+  position: relative;
+  width: min(100% - 2 * var(--edge), 135vh, 76rem);
+}
+.name::before {
+  content: "";
+  position: absolute;
+  inset: -60% -20%;
+  background: radial-gradient(closest-side, rgb(255 150 45 / 0.3), transparent);
+  animation: glow 1.8s ease-out both;
+}
+.matches {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+/* On opening the page the matches catch fire one after the other, once. */
+.flame {
+  animation: catch 0.45s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+  animation-delay: calc(0.35s + var(--at) * 1.3s);
+}
+@keyframes catch {
+  from {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+}
+@keyframes glow {
+  from {
+    opacity: 0;
+  }
+}
+.deal {
+  display: grid;
+  grid-template-columns: 1fr clamp(17rem, 34vw, 32rem) 1fr;
+  gap: clamp(1rem, 3vw, 3rem);
+  align-items: center;
+  padding-inline: var(--edge);
+}
+.deal p {
+  font: 400 clamp(2rem, 3.9vw, 3.75rem) / 1 var(--display);
+  text-wrap: balance;
+}
+.deal .we {
+  text-align: right;
+}
+.deal .you {
+  color: var(--yellow);
+}
+.hand {
+  display: grid;
+  height: clamp(13rem, 36vh, 23rem);
+}
+.hand img {
+  grid-area: 1 / 1;
+  justify-self: center;
+  width: 44%;
+  border-radius: 5% / 3.4%;
+  box-shadow: 0 0.5rem 1.4rem rgb(0 0 0 / 0.5);
+}
+.hand img:nth-child(1) {
+  transform: translate(-46%, 6%) rotate(-11deg);
+}
+.hand img:nth-child(2) {
+  z-index: 1;
+}
+.hand img:nth-child(3) {
+  transform: translate(46%, 6%) rotate(11deg);
+}
+.soon {
+  position: relative;
+  z-index: 2;
+  padding: 1.1rem var(--edge);
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Tap a card and Tiburón makes its seña. */
+.senas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  background: var(--cream);
+}
+.face {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+  background: repeating-conic-gradient(from 3deg at 50% 62%, #f2682a 0 9deg, var(--red) 9deg 18deg);
+}
+.face img {
+  align-self: end;
+  justify-self: center;
+  width: min(100%, 44rem);
+}
+.face p {
+  min-height: 6.6rem;
+  padding: 1rem var(--edge);
+  background: var(--ink);
+  color: var(--cream);
+  text-align: center;
+}
+.face b {
+  display: block;
+  color: var(--yellow);
+  font: 400 2rem/1.15 var(--display);
+}
+.choose {
+  align-self: center;
+  padding: clamp(3rem, 7vw, 6rem) var(--edge);
+}
+.choose > p {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem clamp(0.6rem, 1.6vw, 1.5rem);
+  max-width: 38rem;
+  margin-top: 2.25rem;
+}
+.cards button {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 500 1rem/1.2 Rubik, system-ui, sans-serif;
+  cursor: pointer;
+}
+.cards span {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 6% / 4%;
+  transition: transform 0.15s;
+}
+.cards img {
+  width: 100%;
+  border-radius: 6% / 4%;
+  box-shadow: 0 0.2rem 0.5rem rgb(20 34 43 / 0.35);
+}
+.cards .two img {
+  position: absolute;
+  inset: 0;
+  transform: scale(0.88) rotate(-7deg);
+  transform-origin: 50% 100%;
+}
+.cards .two img + img {
+  transform: scale(0.88) rotate(9deg);
+}
+.cards [aria-pressed="true"] {
+  font-weight: 700;
+}
+.cards [aria-pressed="true"] span {
+  transform: translateY(-0.6rem);
+}
+.cards [aria-pressed="true"] img {
+  box-shadow:
+    0 0 0 4px var(--red),
+    0 0.6rem 1rem rgb(20 34 43 / 0.4);
+}
+
+/* Words on one side and phones that go on under the section's edge on the other. */
+.show {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  padding: clamp(3rem, 7vw, 6rem) var(--edge) 0;
+  overflow: hidden;
+}
+.show > div:first-child {
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+.show p {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+}
+.phones {
+  display: flex;
+  gap: clamp(0.9rem, 2.5vw, 2rem);
+  align-items: end;
+  align-self: end;
+  justify-content: center;
+}
+.phones img {
+  width: min(50%, 20rem);
+  height: clamp(20rem, 42vw, 34rem);
+  border: 5px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 1.6rem 1.6rem 0 0;
+  object-fit: cover;
+  object-position: top;
+}
+.phones img + img {
+  height: clamp(17rem, 36vw, 30rem);
+}
+.table {
+  background: var(--sky);
+}
+.learn {
+  background: var(--magenta);
+  color: #fff;
+}
+.learn h2 {
+  color: var(--cream);
+}
+
+/* The ten of them, each on its own colour, edge to edge. */
+.cast {
+  background: var(--red);
+}
+.cast h2 {
+  padding: clamp(3rem, 6vw, 5rem) var(--edge) clamp(2rem, 4vw, 3rem);
+  color: var(--cream);
+  text-align: center;
+}
+.cast ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 0;
+  list-style: none;
+}
+.cast li {
+  padding: 1.5rem 1.25rem 1.75rem;
+  background: var(--back);
+  color: var(--front);
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+.cast img {
+  width: 100%;
+}
+.cast h3 {
+  margin: 0.75rem 0 0.35rem;
+  font-size: clamp(1.75rem, 2.7vw, 2.5rem);
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.5rem var(--edge);
+}
+
+@media (max-width: 56rem) {
+  .senas,
+  .show {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .show {
+    gap: 0;
+  }
+  /* The face stays in sight over the cards that change it. */
+  .choose {
+    order: -1;
+    padding-bottom: 2rem;
+  }
+  .senas .choose {
+    display: contents;
+  }
+  .choose h2,
+  .choose > p {
+    order: -1;
+    padding-inline: var(--edge);
+  }
+  .choose h2 {
+    padding-top: 3rem;
+  }
+  .face {
+    margin-top: 2rem;
+  }
+  .face img {
+    width: min(78%, 22rem);
+  }
+  .cards {
+    justify-self: center;
+    margin-block: 1.75rem 3rem;
+    padding-inline: var(--edge);
+  }
+  .cards button {
+    font-size: 0.9375rem;
+  }
+  .phones img {
+    height: clamp(17rem, 78vw, 34rem);
+  }
+  .phones img + img {
+    height: clamp(15rem, 68vw, 30rem);
+  }
+  .cast ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 42rem) {
+  .deal {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    padding-top: 1rem;
+    text-align: center;
+  }
+  .deal .we {
+    text-align: center;
+  }
+  .hand {
+    order: 1;
+    width: min(100%, 24rem);
+    height: 12.5rem;
+    margin: 1.75rem auto 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -26,7 +26,7 @@ The site is then at https://fddemarco.github.io/ignitro-web/.
   Only the addresses in each page's `<head>` (`canonical`, `hreflang`, `og:`) are whole: change them if the site moves.
 - **When the app is in Google Play**, link to it from the yellow bar and the footer, which say "Muy pronto" today.
 - **The privacy policy** is in `privacidad/` and `en/privacy/`. Whatever more is kept about players has to be said in both, with a new date.
-  It is the only copy: the game links here. Without the app, an account is deleted by email until the players' server has its page for it (`/api/account/deletion`): link to it then.
+  It is the only copy: the game links here. The app keeps nothing about players today. The day it has accounts, the policy has to say what the server keeps before they are turned on: the text for that is in this file's history, until 29 December 2026.
 - **Leave `google-site-verification` in `index.html`**: without it Google stops taking the site as its owner's.
 - **Say only what the published app has**: no online play, no other games, no prices.
 - **The pictures come from truco-js**: `frontend/static/` (cards, avatars, wood), `assets/avatars/tiburon/` (the señas, drawn at 880 pixels) and the screens that `make marketing` takes. `img/share-*.jpg` is the top of each page at 1200 by 630.

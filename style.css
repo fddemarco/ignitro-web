@@ -334,6 +334,37 @@ a {
   font-size: clamp(1.75rem, 2.7vw, 2.5rem);
 }
 
+/* The privacy policy: only to be read. */
+.bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1rem var(--edge);
+  font-weight: 600;
+}
+.policy {
+  padding: clamp(2.5rem, 6vw, 5rem) var(--edge);
+  background: var(--cream);
+}
+.policy > * {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+.policy h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+.policy h2 {
+  margin-top: 2.5rem;
+  font-size: 1.75rem;
+}
+.policy p,
+.policy ul {
+  margin-top: 0.85rem;
+}
+.policy li + li {
+  margin-top: 0.5rem;
+}
+
 footer {
   display: flex;
   flex-wrap: wrap;

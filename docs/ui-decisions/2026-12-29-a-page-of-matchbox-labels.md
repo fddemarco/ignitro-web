@@ -1,0 +1,3 @@
+# The page is a stack of matchbox labels, and Tiburón makes the señas
+
+The top is the bar's table by night, with the name in matches catching fire once, from left to right, and the line "Traemos las cartas. Las mentiras las ponés vos." split around a hand of cards. Under it, each section is one flat colour of the marketing pieces, with their letters (Ranchers, and Rubik to read). The one thing to play with is the señas: a card is tapped and Tiburón makes its face, because a seña explains truco faster than a paragraph. Nothing else moves by itself, and whoever asks for less motion sees the matches already lit. The page shows neither the story mode nor the other games, which the marketing pieces also keep until they are released.
